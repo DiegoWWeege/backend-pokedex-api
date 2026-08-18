@@ -4,7 +4,9 @@ import com.pokedexAPI.pokedex.database.DataBase;
 import com.pokedexAPI.pokedex.enums.TipoEnum;
 import com.pokedexAPI.pokedex.model.PokemonModel;
 
+import javax.xml.crypto.Data;
 import java.util.ArrayList;
+import java.util.NoSuchElementException;
 
 public class PokemonService {
     public ArrayList<PokemonModel>listarPokemon(){
@@ -20,16 +22,30 @@ public class PokemonService {
         else{
 
             pokemon.setVidaAtual(pokemon.getVidaMaxima());
-
-            if(pokemon.getTipoSecundario() == null){
-                pokemon.setTipoSecundario(TipoEnum.Sem_Tipo.getDescricao());
+            try {
+                PokemonModel pokemonModel =
+                        DataBase.verPokemon()
+                                .stream()
+                                .filter(p -> p.getNome().toLowerCase().equals(pokemon.getNome().toLowerCase()))
+                                .findFirst()
+                                .orElseThrow();
             }
-            if(pokemon.getApelido() == null){
-                pokemon.setApelido("Não possui");
+            catch (NoSuchElementException e){
+
+                if(pokemon.getTipoSecundario() == null){
+                    pokemon.setTipoSecundario(TipoEnum.Sem_Tipo.getDescricao());
+                }
+
+                if(pokemon.getApelido() == null){
+                    pokemon.setApelido("Não possui");
+                }
+
+                DataBase.adicionarPokemon(pokemon);
+                return pokemon;
+
             }
 
-            DataBase.adicionarPokemon(pokemon);
-            return pokemon;
+            return null;
         }
     }
 

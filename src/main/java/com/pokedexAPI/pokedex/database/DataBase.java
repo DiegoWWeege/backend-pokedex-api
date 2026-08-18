@@ -23,6 +23,8 @@ public class DataBase {
     }
 
     public static void adicionarPokemon (PokemonModel pokemon) {
+
+
         pokemon.setId(contadorPokemon++);
 
         pokemonList.add(pokemon);

@@ -1,16 +1,20 @@
 package com.pokedexAPI.pokedex.model;
 
+import org.springframework.http.ResponseEntity;
+
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Objects;
+
+import static com.pokedexAPI.pokedex.database.DataBase.treinadores;
 
 public class TreinadorModel {
 
     private Long id;
     private String nome;
-    private ArrayList<PokemonModel> pokemonEquipados;
-    private ArrayList<PokemonModel> pokedex;
-    private ArrayList<PokemonModel> pokemonArmazenados;
+    private ArrayList<PokemonModel> pokemonEquipados = new ArrayList<>();
+    private ArrayList<PokemonModel> pokedex = new ArrayList<>();
+    private ArrayList<PokemonModel> pokemonArmazenados = new ArrayList<>();
 
     public TreinadorModel() {
     }
@@ -77,14 +81,6 @@ public class TreinadorModel {
         }
         else{
 
-
-            ArrayList<PokemonModel> lista1 = pokedex;
-
-            ArrayList<PokemonModel> lista2 = pokemonArmazenados;
-
-            ArrayList<PokemonModel> lista3 = pokemonEquipados;
-
-
             if(pokemonEquipados.size() < 6) {
                 pokemonEquipados.add(pokemon);
             }
@@ -96,12 +92,6 @@ public class TreinadorModel {
             if(!pokedex.contains(pokemon)){
                 pokedex.add(pokemon);
             }
-
-            ArrayList<PokemonModel> lista4 = pokedex;
-
-            ArrayList<PokemonModel> lista5 = pokemonArmazenados;
-
-            ArrayList<PokemonModel> lista6 = pokemonEquipados;
 
             return "Pokémon adicionado com sucesso!";
         }

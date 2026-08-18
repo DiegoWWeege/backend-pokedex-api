@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 import static com.pokedexAPI.pokedex.database.DataBase.treinadores;
@@ -116,7 +117,7 @@ public class TreinadorController {
      *
      * @param idTreinador id utilizado para identificar treinador
      * @param idPokemon id utilizado para identificar pokemon a ser capturado
-     * @return resposta HTTP
+     * @return resposta HTTP com o resultado da captura
      * */
     @PostMapping("/{idTreinador}/capturar/{idPokemon}")
     public ResponseEntity<String> capturarPokemon(
@@ -131,16 +132,121 @@ public class TreinadorController {
             return ResponseEntity.ok(mensagem);
         }
     }
-
+    @Operation(
+            summary = "retorna pokedex",
+            description = "retorna a pokedex do treinador por id"
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Ação efetuada"
+    )
+    @ApiResponse(
+            responseCode = "404",
+            description = "ação não efetuada"
+    )
+    /**
+     * retorna a pokedex do treinador
+     *
+     * <p> retorna a pokedex completa com todos os pokemon ja capturados
+     * pelo treinador </p>
+     *
+     * @param id id para identificar treinador
+     * @return resposta HTTP com a pokedex do treinador
+     */
     @GetMapping("/{id}/pokedex")
-    public ResponseEntity<ArrayList<PokemonModel>> listarPokemonsConhecidos(@PathVariable Long id){
-        for(TreinadorModel t : treinadores){
-            if(Objects.equals(t.getId(), id)) {
-                return ResponseEntity.ok(t.getPokedex());
-            }
+    public ResponseEntity<ArrayList<PokemonModel>> listarPokemonsDaPokedexDoTreinador(@PathVariable Long id){
+        ArrayList<PokemonModel> pokemon = service.listarPokemonsDaPokedexDoTreinador(id);
+        if (pokemon == null) {
+            return ResponseEntity.badRequest().body(null);
+        }
+        return ResponseEntity.ok(pokemon);
+    }
+
+    @Operation(
+            summary = "retorna pokemon armazenados",
+            description = "retorna a lista de pokemons armazenados do treinador por id"
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Ação efetuada"
+    )
+    @ApiResponse(
+            responseCode = "404",
+            description = "ação não efetuada"
+    )
+    /**
+     * retorna os pokemon armazenados do treinador
+     *
+     * <p> retorna a lista completa com todos os pokemon armazenados
+     * do treinador </p>
+     *
+     * @param id id para identificar treinador
+     * @return resposta HTTP com a lista de pokemons do treinador
+     */
+    @GetMapping("/{id}/pokemonArmazenados")
+    public ResponseEntity<ArrayList<PokemonModel>> listarPokemonArmazenadosDoTreinador (@PathVariable Long id){
+        ArrayList<PokemonModel> pokemon = service.listarPokemonArmazenadosDoTreinador(id);
+        if (pokemon == null) {
+            return ResponseEntity.badRequest().body(null);
+        }
+        return ResponseEntity.ok(pokemon);
+    }
+
+    @Operation(
+            summary = "retorna equipe",
+            description = "retorna a equipe do treinador por id"
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Ação efetuada"
+    )
+    @ApiResponse(
+            responseCode = "404",
+            description = "ação não efetuada"
+    )
+    /**
+     * retorna a equipe do treinador
+     *
+     * <p> retorna a equipe completa com todos os pokemon da equipe
+     * do treinador </p>
+     *
+     * @param id id para identificar treinador
+     * @return resposta HTTP com a equipe do treinador
+     */
+    @GetMapping("/{id}/equipe")
+    public ResponseEntity<ArrayList<PokemonModel>> listarPokemonDaEquipeDoTreinador (@PathVariable Long id) {
+        ArrayList<PokemonModel> pokemon = service.listarPokemonDaEquipeDoTreinador(id);
+        if (pokemon == null) {
+            return ResponseEntity.badRequest().body(null);
+        }
+        return ResponseEntity.ok(pokemon);
+    }
+
+    @PutMapping("/{id}/enviarParaArmazem/{idPokemon}")
+    public ResponseEntity<String> enviarPokemonParaArmazem(@PathVariable Long id, @PathVariable Long idPokemon){
+        String mensagem = service.enviarPokemonParaArmazem(id, idPokemon);
+
+        if(mensagem == null){
+            return ResponseEntity.badRequest().body("Pokémon não está no time!");
         }
 
-        return null;
+        return ResponseEntity.ok(mensagem);
+    }
+
+    @PutMapping("/{id}/adicionarAoTime/{idPokemon}")
+    public ResponseEntity<String> adicionarPokemonAoTime(@PathVariable Long id, @PathVariable Long idPokemon){
+        String mensagem = service.adicionarPokemonAoTime(id, idPokemon);
+
+        if(mensagem == null){
+            return ResponseEntity.badRequest().body("Pokémon não encontrado no armazém!");
+        }
+
+        return ResponseEntity.ok(mensagem);
+    }
+
+    @PutMapping("/{id}/batalhar/{idOponente}")
+    public ResponseEntity<String> batalharTreinador(@PathVariable Long id, @PathVariable Long idOponente){
+
     }
 
 }
