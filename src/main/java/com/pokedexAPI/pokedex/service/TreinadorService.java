@@ -5,9 +5,7 @@ import com.pokedexAPI.pokedex.database.DataBase;
 import com.pokedexAPI.pokedex.model.PokemonModel;
 import com.pokedexAPI.pokedex.model.TreinadorModel;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
-import java.util.Optional;
 
 public class TreinadorService {
 
@@ -18,13 +16,26 @@ public class TreinadorService {
     }
 
     public TreinadorModel adicionarTreinador(TreinadorModel treinador){
+        ArrayList<PokemonModel> arrayVazia = new ArrayList<>();
+
         if(treinador.getNome().isBlank()){
             return null;
         }
-        else{
-            DataBase.adicionarTreinador(treinador);
-            return treinador;
+
+        if(treinador.getPokemonArmazenados() == null){
+            treinador.setPokemonArmazenados(arrayVazia);
         }
+
+        if(treinador.getPokemonEquipados() == null){
+            treinador.setPokemonEquipados(arrayVazia);
+        }
+
+        if(treinador.getPokedex() == null){
+            treinador.setPokedex(arrayVazia);
+        }
+
+        DataBase.adicionarTreinador(treinador);
+        return treinador;
     }
 
     public TreinadorModel buscarPorId(Long id){
@@ -38,6 +49,8 @@ public class TreinadorService {
     public String capturarPokemon(Long idTreinador, Long idPokemon){
         TreinadorModel treinador = buscarPorId(idTreinador);
 
+        ArrayList<PokemonModel> pokemonssssssssss = treinador.getPokedex();
+
         PokemonModel pokemon = pokeService.buscarPorId(idPokemon);
 
         if(treinador == null){
@@ -47,6 +60,8 @@ public class TreinadorService {
         if(pokemon == null){
             return null;
         }
+
+        ArrayList<PokemonModel> pokemonssss = treinador.getPokedex();
 
         return treinador.capturarPokemon(pokemon);
     }

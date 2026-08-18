@@ -1,10 +1,12 @@
 package com.pokedexAPI.pokedex.controller;
 
+import com.pokedexAPI.pokedex.database.DataBase;
 import com.pokedexAPI.pokedex.model.PokemonModel;
 import com.pokedexAPI.pokedex.model.TreinadorModel;
 import com.pokedexAPI.pokedex.service.PokemonService;
 import com.pokedexAPI.pokedex.service.TreinadorService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -14,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 import static com.pokedexAPI.pokedex.database.DataBase.treinadores;
 
@@ -127,6 +130,17 @@ public class TreinadorController {
         else{
             return ResponseEntity.ok(mensagem);
         }
+    }
+
+    @GetMapping("/{id}/pokedex")
+    public ResponseEntity<ArrayList<PokemonModel>> listarPokemonsConhecidos(@PathVariable Long id){
+        for(TreinadorModel t : treinadores){
+            if(Objects.equals(t.getId(), id)) {
+                return ResponseEntity.ok(t.getPokedex());
+            }
+        }
+
+        return null;
     }
 
 }

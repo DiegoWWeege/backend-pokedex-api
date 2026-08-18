@@ -26,6 +26,8 @@ public class DataBase {
         pokemon.setId(contadorPokemon++);
 
         pokemonList.add(pokemon);
+
+        ArrayList<PokemonModel> pokemonnssss = pokemonList;
     }
 
     public static ArrayList<PokemonModel> verPokemon() {
