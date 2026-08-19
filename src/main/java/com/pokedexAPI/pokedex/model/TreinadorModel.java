@@ -84,8 +84,7 @@ public class TreinadorModel {
             if(pokemonEquipados.size() < 6) {
                 pokemonEquipados.add(pokemon);
             }
-
-            if(pokemonEquipados.size() == 6){
+            else{
                 pokemonArmazenados.add(pokemon);
             }
 

@@ -140,25 +140,23 @@ public class TreinadorService {
 
         ArrayList<PokemonModel> pokemonTreinador = treinador.getPokemonEquipados();
 
-        ArrayList<PokemonModel> pokemonOponente = treinador.getPokemonEquipados();
+        ArrayList<PokemonModel> pokemonOponente = oponente.getPokemonEquipados();
 
-        ArrayList<PokemonModel> pokemonsDerrotados = new ArrayList<>(pokemonTreinador);
+        ArrayList<PokemonModel> pokemonsDerrotados = new ArrayList<>();
 
         pokemonsDerrotados.addAll(pokemonTreinador
                 .stream()
                 .filter(p -> p.getVidaAtual() == 0)
-                .findAny()
-                .stream()
                 .toList());
 
         pokemonsDerrotados.addAll(pokemonOponente
                 .stream()
                 .filter(p -> p.getVidaAtual() == 0)
-                .findAny()
-                .stream()
                 .toList());
 
-        if(! pokemonsDerrotados.isEmpty()){
+        ArrayList<PokemonModel> teste = pokemonsDerrotados;
+
+        if(!pokemonsDerrotados.isEmpty()){
             return "A batalha não pode acontecer! Um ou mais pokémons estão derrotados!";
         }
 

@@ -222,6 +222,30 @@ public class TreinadorController {
         return ResponseEntity.ok(pokemon);
     }
 
+    @Operation (
+            summary = "Envia pokemon para armazem por id",
+            description = "envia um pokemon identificado pelo id para o armazem do treinador"
+    )
+    @ApiResponses ({
+            @ApiResponse (
+                    responseCode = "200",
+                    description = "ação efetuada"
+            ),
+            @ApiResponse (
+                    responseCode = "404",
+                    description = "ação efetuada"
+            )
+    })
+    /**
+     * envia um pokemon para o armazem do treinador
+     *
+     * <p>envia um pokemon baseado em seu id para o armazem do
+     * treinador, tambem baseado em seu id</p>
+     *
+     * @param id id utilizado para identificar treinador
+     * @param idpokemon id utilizado para identificar pokemon
+     * @return resposta HTTP com resultado da requisição
+     */
     @PutMapping("/{id}/enviarParaArmazem/{idPokemon}")
     public ResponseEntity<String> enviarPokemonParaArmazem(@PathVariable Long id, @PathVariable Long idPokemon){
         String mensagem = service.enviarPokemonParaArmazem(id, idPokemon);
@@ -233,6 +257,30 @@ public class TreinadorController {
         return ResponseEntity.ok(mensagem);
     }
 
+    @Operation(
+            summary = "adiciona pokemon ao time",
+            description = "emvia um pokemon identificado pelo id para o time do treinador"
+    )
+    @ApiResponses ({
+            @ApiResponse (
+                    responseCode = "200",
+                    description = "ação efetuada"
+            ),
+            @ApiResponse (
+                    responseCode = "404",
+                    description = "ação não efetuada"
+            )
+    })
+    /**
+     * envia um pokemon para a equipe do treinador
+     *
+     * <p>envia um pokemon baseado em seu id para a equipe do
+     * treinador, tambem baseado em seu id</p>
+     *
+     * @param id id utilizado para identificar treinador
+     * @param idpokemon id utilizado para identificar pokemon
+     * @return resposta HTTP com resultado da requisição
+     */
     @PutMapping("/{id}/adicionarAoTime/{idPokemon}")
     public ResponseEntity<String> adicionarPokemonAoTime(@PathVariable Long id, @PathVariable Long idPokemon){
         String mensagem = service.adicionarPokemonAoTime(id, idPokemon);
@@ -244,9 +292,32 @@ public class TreinadorController {
         return ResponseEntity.ok(mensagem);
     }
 
+    @Operation (
+            summary = "batalha com treinador",
+            description = "realiza uma batalha entre treinadores (pelo id deles)"
+    )
+    @ApiResponses ({
+            @ApiResponse (
+                    responseCode = "200",
+                    description = "Ação efetuada"
+            ),
+            @ApiResponse (
+                    responseCode = "404",
+                    description = "ação não efetuada"
+            )
+    })
+    /**
+     * realiza uma batalha entre treinadores
+     *
+     * <p>realiza uma batalha entre treinadores (pelo id deles)</p>
+     *
+     * @param id id utilizado para identificar treinador
+     * @param id id utilizado para identificar oponente
+     * @return resposta HTTP com o resultado da batalha
+     */
     @PutMapping("/{id}/batalhar/{idOponente}")
     public ResponseEntity<String> batalharTreinador(@PathVariable Long id, @PathVariable Long idOponente){
-
+        return ResponseEntity.ok(service.realizarBatalha(id, idOponente));
     }
 
 }
