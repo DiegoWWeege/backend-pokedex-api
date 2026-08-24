@@ -1,5 +1,6 @@
 package com.pokedexAPI.pokedex.model;
 
+import jakarta.persistence.*;
 import org.springframework.http.ResponseEntity;
 
 import java.lang.reflect.Array;
@@ -8,11 +9,26 @@ import java.util.Objects;
 
 import static com.pokedexAPI.pokedex.database.DataBase.treinadores;
 
+@Entity
+@Table(name="treinadores")
 public class TreinadorModel {
 
+    @Id
+    @Column(name = "id_treinador")
     private Long id;
+
+    @Column(name = "nome")
     private String nome;
+
+    @ManyToMany
+    @JoinTable(
+            name = "pokemonEquipados",
+            joinColumns = @JoinColumn(name = "pokemon_id"),
+            inverseJoinColumns = @JoinColumn(name = "treinador-id")
+    )
     private ArrayList<PokemonModel> pokemonEquipados = new ArrayList<>();
+
+
     private ArrayList<PokemonModel> pokedex = new ArrayList<>();
     private ArrayList<PokemonModel> pokemonArmazenados = new ArrayList<>();
 

@@ -1,8 +1,16 @@
 package com.pokedexAPI.pokedex.model;
 
 import com.pokedexAPI.pokedex.enums.TipoEnum;
+import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = "pokemon")
 public class PokemonModel {
+    @Id
+    @Column(name = "pokemon_id")
     private Long id;
     private String nome;
     private String apelido;
@@ -15,6 +23,9 @@ public class PokemonModel {
     private int defesa;
     private double velocidade;
     private String classificacao;
+
+    @ManyToMany(mappedBy = "pokemons")
+    private List<TreinadorModel> treinadores = new ArrayList<>();
 
     public PokemonModel() {
     }
